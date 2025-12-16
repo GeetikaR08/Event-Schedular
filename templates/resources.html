@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card mb-4">
+<h2>Add Resource</h2>
+<form method="post">
+    <input class="form-control mb-2" name="name" placeholder="Resource Name" required>
+    <input class="form-control mb-2" name="type" placeholder="Resource Type" required>
+    <button class="btn btn-primary">Add Resource</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Resources List</h2>
+<table>
+<tr>
+    <th>Name</th>
+    <th>Type</th>
+    <th>Actions</th>
+</tr>
+
+{% for r in resources %}
+<tr>
+    <td>{{ r.resource_name }}</td>
+    <td>{{ r.resource_type }}</td>
+    <td>
+        <a class="btn btn-warning btn-sm" href="/edit_resource/{{ r.resource_id }}">Edit</a>
+        <a class="btn btn-danger btn-sm" href="/delete_resource/{{ r.resource_id }}">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+<h2>Edit Event</h2>
+
+<form method="post">
+    <input class="form-control mb-2" name="title" value="{{ event.title }}">
+    <input class="form-control mb-2" type="datetime-local" name="start">
+    <input class="form-control mb-2" type="datetime-local" name="end">
+    <button class="btn btn-success">Update</button>
+    <a href="/events" class="btn btn-secondary">Cancel</a>
+</form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+<h2>Edit Resource</h2>
+
+<form method="post">
+    <input class="form-control mb-2" name="name" value="{{ resource.resource_name }}">
+    <input class="form-control mb-2" name="type" value="{{ resource.resource_type }}">
+    <button class="btn btn-success">Update</button>
+    <a href="/resources" class="btn btn-secondary">Cancel</a>
+</form>
+
+</div>
+
+{% endblock %}

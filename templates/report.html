@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+<h2>Resource Utilization Report</h2>
+
+<table>
+<tr>
+    <th>Resource</th>
+    <th>Event</th>
+    <th>Start</th>
+    <th>End</th>
+</tr>
+
+{% for r in report %}
+<tr>
+    <td>{{ r.resource_name }}</td>
+    <td>{{ r.title }}</td>
+    <td>{{ r.start_time }}</td>
+    <td>{{ r.end_time }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+{% endblock %}

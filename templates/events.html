@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card mb-4">
+<h2>Add Event</h2>
+<form method="post">
+    <input class="form-control mb-2" name="title" placeholder="Event Title" required>
+    <input class="form-control mb-2" type="datetime-local" name="start" required>
+    <input class="form-control mb-2" type="datetime-local" name="end" required>
+    <button class="btn btn-primary">Add Event</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Events List</h2>
+<table>
+<tr>
+    <th>Title</th>
+    <th>Start</th>
+    <th>End</th>
+    <th>Actions</th>
+</tr>
+
+{% for e in events %}
+<tr>
+    <td>{{ e.title }}</td>
+    <td>{{ e.start_time }}</td>
+    <td>{{ e.end_time }}</td>
+    <td>
+        <a class="btn btn-warning btn-sm" href="/edit_event/{{ e.event_id }}">Edit</a>
+        <a class="btn btn-danger btn-sm" href="/delete_event/{{ e.event_id }}">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+{% endblock %}
